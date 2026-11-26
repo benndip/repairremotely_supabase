@@ -1,0 +1,46 @@
+---
+description: Always sync schema changes to the linked RepairRemotely Supabase project
+alwaysApply: true
+---
+
+# Supabase remote project — always sync
+
+Platform brand name: **Repair Remotely** (not “Computer Repair Agency” or “Software Doctors”).
+
+After any local database schema change (new/edited migration, RLS, storage, functions), apply it locally **and** push it to this hosted project before finishing the task.
+
+## Project
+
+| Field | Value |
+| --- | --- |
+| Name | RepairRemotely |
+| Project ref | `baerfogfstmxwohgbzrb` |
+| API URL | `https://baerfogfstmxwohgbzrb.supabase.co` |
+| Dashboard | `https://supabase.com/dashboard/project/baerfogfstmxwohgbzrb` |
+
+API keys live in `.cursor/rules/supabase-credentials.local.mdc` (local-only, gitignored). Read that file when a publishable or secret key is needed.
+
+## Required workflow after schema changes
+
+```bash
+# 1. Apply locally
+npx supabase migration up
+# or, if a full rebuild is appropriate:
+# npx supabase db reset
+
+# 2. Push to the linked remote (this project)
+npx supabase db push --remote --yes
+
+# 3. Confirm both sides match
+npx supabase migration list --remote
+
+# 4. Refresh generated types when tables/columns change
+npx supabase gen types typescript --local > types/database.ts
+```
+
+## Rules
+
+- Prefer `npx supabase db push --remote --yes` over editing the remote dashboard by hand.
+- Do not `db pull` from remote unless the user asks to import remote-only changes.
+- Do not create a different remote project or link a different `--project-ref` unless the user asks.
+- Destructive remote SQL (DROP TABLE, TRUNCATE, broad DELETE) still requires explicit user consent.
