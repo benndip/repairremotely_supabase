@@ -51,23 +51,17 @@ isOneToOne: true
                   ]
                 },"laptops_for_rent": {
                   Row: {
-                    "any_known_issues": string | null,"brand": string | null,"comes_with_charger": boolean,"condition": Database["public"]['Enums']["laptop_condition"],"created_at": string,"currency": string,"description": string | null,"id": string,"image_four": string | null,"image_one": string | null,"image_three": string | null,"image_two": string | null,"is_available": boolean,"keyboard_type": string | null,"location": string | null,"model": string | null,"name": string | null,"operating_system": string | null,"processor": string | null,"ram": string | null,"shop_id": string | null,"storage": string | null,"storage_type": Database["public"]['Enums']["storage_drive_type"] | null,"updated_at": string,"user_id": string,"weekly_rate": number
+                    "any_known_issues": string | null,"brand": string | null,"comes_with_charger": boolean,"condition": Database["public"]['Enums']["laptop_condition"],"created_at": string,"currency": string,"description": string | null,"id": string,"image_four": string | null,"image_one": string | null,"image_three": string | null,"image_two": string | null,"is_available": boolean,"keyboard_type": string | null,"location": string | null,"model": string | null,"name": string | null,"operating_system": string | null,"processor": string | null,"ram": string | null,"storage": string | null,"storage_type": Database["public"]['Enums']["storage_drive_type"] | null,"updated_at": string,"user_id": string,"weekly_rate": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "any_known_issues"?: string | null,"brand"?: string | null,"comes_with_charger"?: boolean,"condition"?: Database["public"]['Enums']["laptop_condition"],"created_at"?: string,"currency"?: string,"description"?: string | null,"id"?: string,"image_four"?: string | null,"image_one"?: string | null,"image_three"?: string | null,"image_two"?: string | null,"is_available"?: boolean,"keyboard_type"?: string | null,"location"?: string | null,"model"?: string | null,"name"?: string | null,"operating_system"?: string | null,"processor"?: string | null,"ram"?: string | null,"shop_id"?: string | null,"storage"?: string | null,"storage_type"?: Database["public"]['Enums']["storage_drive_type"] | null,"updated_at"?: string,"user_id": string,"weekly_rate"?: number
+                    "any_known_issues"?: string | null,"brand"?: string | null,"comes_with_charger"?: boolean,"condition"?: Database["public"]['Enums']["laptop_condition"],"created_at"?: string,"currency"?: string,"description"?: string | null,"id"?: string,"image_four"?: string | null,"image_one"?: string | null,"image_three"?: string | null,"image_two"?: string | null,"is_available"?: boolean,"keyboard_type"?: string | null,"location"?: string | null,"model"?: string | null,"name"?: string | null,"operating_system"?: string | null,"processor"?: string | null,"ram"?: string | null,"storage"?: string | null,"storage_type"?: Database["public"]['Enums']["storage_drive_type"] | null,"updated_at"?: string,"user_id": string,"weekly_rate"?: number
                   }
                   Update: {
-                    "any_known_issues"?: string | null,"brand"?: string | null,"comes_with_charger"?: boolean,"condition"?: Database["public"]['Enums']["laptop_condition"],"created_at"?: string,"currency"?: string,"description"?: string | null,"id"?: string,"image_four"?: string | null,"image_one"?: string | null,"image_three"?: string | null,"image_two"?: string | null,"is_available"?: boolean,"keyboard_type"?: string | null,"location"?: string | null,"model"?: string | null,"name"?: string | null,"operating_system"?: string | null,"processor"?: string | null,"ram"?: string | null,"shop_id"?: string | null,"storage"?: string | null,"storage_type"?: Database["public"]['Enums']["storage_drive_type"] | null,"updated_at"?: string,"user_id"?: string,"weekly_rate"?: number
+                    "any_known_issues"?: string | null,"brand"?: string | null,"comes_with_charger"?: boolean,"condition"?: Database["public"]['Enums']["laptop_condition"],"created_at"?: string,"currency"?: string,"description"?: string | null,"id"?: string,"image_four"?: string | null,"image_one"?: string | null,"image_three"?: string | null,"image_two"?: string | null,"is_available"?: boolean,"keyboard_type"?: string | null,"location"?: string | null,"model"?: string | null,"name"?: string | null,"operating_system"?: string | null,"processor"?: string | null,"ram"?: string | null,"storage"?: string | null,"storage_type"?: Database["public"]['Enums']["storage_drive_type"] | null,"updated_at"?: string,"user_id"?: string,"weekly_rate"?: number
                   }
                   Relationships: [
                     {
-      foreignKeyName: "laptops_for_rent_shop_id_fkey"
-      columns: ["shop_id"]
-isOneToOne: false
-      referencedRelation: "shops"
-      referencedColumns: ["id"]
-    },{
       foreignKeyName: "laptops_for_rent_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: false

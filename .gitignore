@@ -3,3 +3,6 @@
 .env.*
 !.env.example
 node_modules
+
+# Local-only Cursor rules (API keys / machine-specific)
+.cursor/rules/*.local.mdc

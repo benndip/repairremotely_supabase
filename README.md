@@ -1,6 +1,6 @@
-# Software Doctors — local Supabase
+# Repair Remotely — local Supabase
 
-Local Supabase app for the repair, rental, and laptop-sales platform. Schema follows *Platform Architecture — Data Models* (Week 30, 25–27 July 2025).
+Local Supabase app for the Repair Remotely platform (repairs, rentals, and laptop sales). Schema follows *Platform Architecture — Data Models* (Week 30, 25–27 July 2025).
 
 This project is local-only until you create the hosted Supabase project and link it.
 
@@ -53,10 +53,9 @@ auth.users 1──1 profiles
                 ├── 1──* user_rented_laptops     (USER ↔ ComputerOnRent)
                 └── 1──* user_bought_laptops
 
-shops 1──* laptops_for_rent
 shops 1──* laptops_for_sale                    (have Computers / ComputerOnSale)
 shops 1──* reviews
-laptops_for_rent 1──* user_rented_laptops
+laptops_for_rent 1──* user_rented_laptops      (user-owned only; no shop_id)
 laptops_for_sale 1──* user_bought_laptops
 repairs 1──* repairer_calls
 ```
@@ -88,7 +87,7 @@ Upload path: `{bucket}/{user_id}/{filename}`
 4. `created_at` / `updated_at` on every table
 5. `condition` (`new` / `used`) on both laptop tables
 6. `shipping` → `shipping_available` + `shipping_cost`
-7. Optional `shop_id` on both laptop listing tables (sale listings are shop-owned in the ERD)
+7. Sale listings may have `shop_id` (SHOP has Computers). Rent listings are **user-owned only** — no `shop_id` on `laptops_for_rent`
 8. Role `client` renamed to `user` to match the diagrams
 9. Added `reviews` (user + shop + stars + notes)
 10. Shop contact/location: `town`, `quarter`, `phone`, `email`, `shop_image_url`
