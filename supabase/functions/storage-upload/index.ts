@@ -54,10 +54,12 @@ Deno.serve(async (req) => {
       return json(400, { error: 'Invalid bucket' })
     }
 
-    const accessKeyId = Deno.env.get('SUPABASE_S3_ACCESS_KEY_ID')
-    const secretAccessKey = Deno.env.get('SUPABASE_S3_SECRET_ACCESS_KEY')
-    const endpoint = Deno.env.get('SUPABASE_S3_ENDPOINT')
-    const region = Deno.env.get('SUPABASE_S3_REGION') || 'us-east-1'
+    // Hosted secrets cannot start with SUPABASE_, so S3_* is checked first.
+    const accessKeyId = Deno.env.get('S3_ACCESS_KEY_ID') || Deno.env.get('SUPABASE_S3_ACCESS_KEY_ID')
+    const secretAccessKey =
+      Deno.env.get('S3_SECRET_ACCESS_KEY') || Deno.env.get('SUPABASE_S3_SECRET_ACCESS_KEY')
+    const endpoint = Deno.env.get('S3_ENDPOINT') || Deno.env.get('SUPABASE_S3_ENDPOINT')
+    const region = Deno.env.get('S3_REGION') || Deno.env.get('SUPABASE_S3_REGION') || 'us-east-1'
 
     if (!accessKeyId || !secretAccessKey || !endpoint) {
       return json(500, { error: 'S3 credentials are not configured on the function' })
