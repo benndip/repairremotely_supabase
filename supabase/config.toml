@@ -391,6 +391,19 @@ port = 54327
 # Configure one of the supported backends: `postgres`, `bigquery`.
 backend = "postgres"
 
+# Fapshi webhooks have no Supabase JWT — verify via x-wh-secret instead.
+[functions.fapshi-webhook]
+verify_jwt = false
+
+[functions.fapshi-initiate-payment]
+verify_jwt = true
+
+[functions.fapshi-verify-payment]
+verify_jwt = true
+
+[functions.fapshi-request-withdrawal]
+verify_jwt = true
+
 # Experimental features may be deprecated any time
 [experimental]
 # Configures Postgres storage engine to use OrioleDB (S3)
