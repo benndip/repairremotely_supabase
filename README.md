@@ -105,6 +105,17 @@ npx supabase db push --remote --yes
 
 Do not run `db pull` against an empty or divergent remote unless you intend to import remote-only changes into this repo.
 
+## Marketplace payments (Fapshi)
+
+See [docs/FAPSHI_PAYMENTS.md](docs/FAPSHI_PAYMENTS.md) for Initiate Pay, wallets, inspections, withdrawals, secrets, and deploy commands.
+
+Local SQL checks:
+
+```bash
+psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -f tests/marketplace_payments.sql
+psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -f tests/marketplace_wallet_flow.sql
+```
+
 ## Frontend env
 
 Copy values from `npx supabase status` into the app:
