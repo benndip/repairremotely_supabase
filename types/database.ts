@@ -115,14 +115,14 @@ isOneToOne: false
                   ]
                 },"laptops_for_sale": {
                   Row: {
-                    "brand": string | null,"condition": Database["public"]['Enums']["laptop_condition"],"condition_grade": string,"created_at": string,"currency": string,"description": string | null,"graphics_card": string | null,"id": string,"image_four": string | null,"image_one": string | null,"image_three": string | null,"image_two": string | null,"is_available": boolean,"lowest_amount": number | null,"model": string | null,"model_3d_url": string | null,"name": string | null,"negotiable": boolean,"operating_system": string | null,"price": number,"processor": string | null,"processor_speed": string | null,"quarter": string | null,"ram": string | null,"shipping_available": boolean,"shipping_cost": number | null,"shop_id": string | null,"storage": string | null,"storage_type": Database["public"]['Enums']["storage_drive_type"] | null,"town": string | null,"updated_at": string,"user_id": string
+                    "brand": string | null,"condition": Database["public"]['Enums']["laptop_condition"],"condition_grade": string,"created_at": string,"currency": string,"description": string | null,"graphics_card": string | null,"id": string,"image_four": string | null,"image_one": string | null,"image_three": string | null,"image_two": string | null,"is_available": boolean,"like_count": number,"lowest_amount": number | null,"model": string | null,"model_3d_url": string | null,"name": string | null,"negotiable": boolean,"operating_system": string | null,"price": number,"processor": string | null,"processor_speed": string | null,"quarter": string | null,"ram": string | null,"share_count": number,"shipping_available": boolean,"shipping_cost": number | null,"shop_id": string | null,"storage": string | null,"storage_type": Database["public"]['Enums']["storage_drive_type"] | null,"town": string | null,"updated_at": string,"user_id": string,"view_count": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "brand"?: string | null,"condition"?: Database["public"]['Enums']["laptop_condition"],"condition_grade"?: string,"created_at"?: string,"currency"?: string,"description"?: string | null,"graphics_card"?: string | null,"id"?: string,"image_four"?: string | null,"image_one"?: string | null,"image_three"?: string | null,"image_two"?: string | null,"is_available"?: boolean,"lowest_amount"?: number | null,"model"?: string | null,"model_3d_url"?: string | null,"name"?: string | null,"negotiable"?: boolean,"operating_system"?: string | null,"price": number,"processor"?: string | null,"processor_speed"?: string | null,"quarter"?: string | null,"ram"?: string | null,"shipping_available"?: boolean,"shipping_cost"?: number | null,"shop_id"?: string | null,"storage"?: string | null,"storage_type"?: Database["public"]['Enums']["storage_drive_type"] | null,"town"?: string | null,"updated_at"?: string,"user_id": string
+                    "brand"?: string | null,"condition"?: Database["public"]['Enums']["laptop_condition"],"condition_grade"?: string,"created_at"?: string,"currency"?: string,"description"?: string | null,"graphics_card"?: string | null,"id"?: string,"image_four"?: string | null,"image_one"?: string | null,"image_three"?: string | null,"image_two"?: string | null,"is_available"?: boolean,"like_count"?: number,"lowest_amount"?: number | null,"model"?: string | null,"model_3d_url"?: string | null,"name"?: string | null,"negotiable"?: boolean,"operating_system"?: string | null,"price": number,"processor"?: string | null,"processor_speed"?: string | null,"quarter"?: string | null,"ram"?: string | null,"share_count"?: number,"shipping_available"?: boolean,"shipping_cost"?: number | null,"shop_id"?: string | null,"storage"?: string | null,"storage_type"?: Database["public"]['Enums']["storage_drive_type"] | null,"town"?: string | null,"updated_at"?: string,"user_id": string,"view_count"?: number
                   }
                   Update: {
-                    "brand"?: string | null,"condition"?: Database["public"]['Enums']["laptop_condition"],"condition_grade"?: string,"created_at"?: string,"currency"?: string,"description"?: string | null,"graphics_card"?: string | null,"id"?: string,"image_four"?: string | null,"image_one"?: string | null,"image_three"?: string | null,"image_two"?: string | null,"is_available"?: boolean,"lowest_amount"?: number | null,"model"?: string | null,"model_3d_url"?: string | null,"name"?: string | null,"negotiable"?: boolean,"operating_system"?: string | null,"price"?: number,"processor"?: string | null,"processor_speed"?: string | null,"quarter"?: string | null,"ram"?: string | null,"shipping_available"?: boolean,"shipping_cost"?: number | null,"shop_id"?: string | null,"storage"?: string | null,"storage_type"?: Database["public"]['Enums']["storage_drive_type"] | null,"town"?: string | null,"updated_at"?: string,"user_id"?: string
+                    "brand"?: string | null,"condition"?: Database["public"]['Enums']["laptop_condition"],"condition_grade"?: string,"created_at"?: string,"currency"?: string,"description"?: string | null,"graphics_card"?: string | null,"id"?: string,"image_four"?: string | null,"image_one"?: string | null,"image_three"?: string | null,"image_two"?: string | null,"is_available"?: boolean,"like_count"?: number,"lowest_amount"?: number | null,"model"?: string | null,"model_3d_url"?: string | null,"name"?: string | null,"negotiable"?: boolean,"operating_system"?: string | null,"price"?: number,"processor"?: string | null,"processor_speed"?: string | null,"quarter"?: string | null,"ram"?: string | null,"share_count"?: number,"shipping_available"?: boolean,"shipping_cost"?: number | null,"shop_id"?: string | null,"storage"?: string | null,"storage_type"?: Database["public"]['Enums']["storage_drive_type"] | null,"town"?: string | null,"updated_at"?: string,"user_id"?: string,"view_count"?: number
                   }
                   Relationships: [
                     {
@@ -466,6 +466,84 @@ isOneToOne: false
     },{
       foreignKeyName: "sale_chats_seller_id_fkey"
       columns: ["seller_id"]
+isOneToOne: false
+      referencedRelation: "users"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"sale_listing_likes": {
+                  Row: {
+                    "actor_key": string,"created_at": string,"listing_id": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actor_key": string,"created_at"?: string,"listing_id": string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "actor_key"?: string,"created_at"?: string,"listing_id"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sale_listing_likes_listing_id_fkey"
+      columns: ["listing_id"]
+isOneToOne: false
+      referencedRelation: "laptops_for_sale"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sale_listing_likes_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "users"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"sale_listing_shares": {
+                  Row: {
+                    "actor_key": string,"created_at": string,"listing_id": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actor_key": string,"created_at"?: string,"listing_id": string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "actor_key"?: string,"created_at"?: string,"listing_id"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sale_listing_shares_listing_id_fkey"
+      columns: ["listing_id"]
+isOneToOne: false
+      referencedRelation: "laptops_for_sale"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sale_listing_shares_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "users"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"sale_listing_views": {
+                  Row: {
+                    "actor_key": string,"created_at": string,"listing_id": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actor_key": string,"created_at"?: string,"listing_id": string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "actor_key"?: string,"created_at"?: string,"listing_id"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sale_listing_views_listing_id_fkey"
+      columns: ["listing_id"]
+isOneToOne: false
+      referencedRelation: "laptops_for_sale"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sale_listing_views_user_id_fkey"
+      columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "users"
       referencedColumns: ["id"]
@@ -935,6 +1013,9 @@ isOneToOne: false
               "avatar_url": string,"city": string,"first_name": string,"id": string,"joined_at": string,"last_name": string,"rating": number,"rating_count": number,"specialty": string,"verified": boolean,"years_experience": number
             }[]
                            },
+"list_sale_listing_likes":
+{ Args: { "p_visitor_id"?: string }; Returns: string[]
+                           },
 "mark_payment_status":
 { Args: { "p_fapshi_trans_id": string,"p_raw_payload"?: Json,"p_status": Database["public"]['Enums']["payment_status"] }; Returns: {
               "amount_xaf": number,
@@ -1044,6 +1125,12 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"record_sale_listing_share":
+{ Args: { "p_listing_id": string,"p_visitor_id"?: string }; Returns: number
+                           },
+"record_sale_listing_view":
+{ Args: { "p_listing_id": string,"p_visitor_id"?: string }; Returns: number
+                           },
 "reserve_withdrawal":
 { Args: { "p_amount_xaf": number,"p_medium": Database["public"]['Enums']["payout_medium"],"p_phone": string }; Returns: {
               "amount_xaf": number,
@@ -1100,8 +1187,14 @@ isOneToOne: false
 "round_percent_xaf":
 { Args: { "amount_xaf": number,"percent": number }; Returns: number
                            },
+"sale_listing_actor_key":
+{ Args: { "p_visitor_id": string }; Returns: string
+                           },
 "set_repairer_verified":
 { Args: { "is_verified": boolean,"target_id": string }; Returns: undefined
+                           },
+"toggle_sale_listing_like":
+{ Args: { "p_listing_id": string,"p_visitor_id"?: string }; Returns: Json
                            },
 "update_platform_commission_percent":
 { Args: { "p_percent": number }; Returns: {
