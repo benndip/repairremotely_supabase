@@ -1328,6 +1328,99 @@ export type Database = {
           },
         ]
       }
+      support_ticket_notes: {
+        Row: {
+          author_id: string | null
+          body: string
+          created_at: string
+          id: string
+          internal: boolean
+          ticket_id: string
+        }
+        Insert: {
+          author_id?: string | null
+          body: string
+          created_at?: string
+          id?: string
+          internal?: boolean
+          ticket_id: string
+        }
+        Update: {
+          author_id?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          internal?: boolean
+          ticket_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_ticket_notes_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "support_ticket_notes_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "support_tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      support_tickets: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          kind: Database["public"]["Enums"]["support_ticket_kind"]
+          purchase_id: string | null
+          status: Database["public"]["Enums"]["support_ticket_status"]
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["support_ticket_kind"]
+          purchase_id?: string | null
+          status?: Database["public"]["Enums"]["support_ticket_status"]
+          subject: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["support_ticket_kind"]
+          purchase_id?: string | null
+          status?: Database["public"]["Enums"]["support_ticket_status"]
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_tickets_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: false
+            referencedRelation: "user_bought_laptops"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "support_tickets_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       shops: {
         Row: {
           about: string | null
@@ -2022,6 +2115,33 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      admin_add_support_note: {
+        Args: { p_body: string; p_internal?: boolean; p_ticket_id: string }
+        Returns: {
+          author_id: string | null
+          body: string
+          created_at: string
+          id: string
+          internal: boolean
+          ticket_id: string
+        }
+      }
+      admin_cancel_order: {
+        Args: { p_purchase_id: string; p_reason: string }
+        Returns: Database["public"]["Tables"]["user_bought_laptops"]["Row"]
+      }
+      admin_set_rental_booking_status: {
+        Args: { p_booking_id: string; p_reason: string; p_status: string }
+        Returns: Database["public"]["Tables"]["user_rented_laptops"]["Row"]
+      }
+      admin_set_repair_status: {
+        Args: { p_reason: string; p_repair_id: string; p_status: string }
+        Returns: Database["public"]["Tables"]["repairs"]["Row"]
+      }
+      admin_set_support_status: {
+        Args: { p_reason: string; p_status: string; p_ticket_id: string }
+        Returns: Database["public"]["Tables"]["support_tickets"]["Row"]
+      }
       apply_as_repairer: {
         Args: {
           about: string
@@ -2391,6 +2511,10 @@ export type Database = {
       }
       message_shares_contact: { Args: { body: string }; Returns: boolean }
       open_repairer_chat: { Args: { target_id: string }; Returns: string }
+      open_support_ticket: {
+        Args: { p_body: string; p_kind: string; p_order_ref?: string; p_subject: string }
+        Returns: Database["public"]["Tables"]["support_tickets"]["Row"]
+      }
       open_sale_chat: {
         Args: { laptop?: string; seller: string }
         Returns: string
@@ -2595,6 +2719,8 @@ export type Database = {
         | "cancelled"
       repairer_application_status: "pending" | "approved" | "rejected"
       storage_drive_type: "HDD" | "SSD" | "NVMe"
+      support_ticket_kind: "support" | "dispute"
+      support_ticket_status: "open" | "in_progress" | "resolved" | "closed"
       user_role: "user" | "repairer" | "admin" | "super-admin"
       wallet_txn_status: "pending" | "posted" | "reversed"
       wallet_txn_type:
@@ -2776,6 +2902,8 @@ export const Constants = {
       ],
       repairer_application_status: ["pending", "approved", "rejected"],
       storage_drive_type: ["HDD", "SSD", "NVMe"],
+      support_ticket_kind: ["support", "dispute"],
+      support_ticket_status: ["open", "in_progress", "resolved", "closed"],
       user_role: ["user", "repairer", "admin", "super-admin"],
       wallet_txn_status: ["pending", "posted", "reversed"],
       wallet_txn_type: [
