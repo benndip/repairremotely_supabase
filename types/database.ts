@@ -1478,6 +1478,39 @@ export type Database = {
           },
         ]
       }
+      staff_security_events: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          detail: NonNullable<Json>
+          event: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          detail?: NonNullable<Json>
+          event: string
+          id?: string
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          detail?: NonNullable<Json>
+          event?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "staff_security_events_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       shops: {
         Row: {
           about: string | null
@@ -2237,6 +2270,33 @@ export type Database = {
       admin_set_review_hidden: {
         Args: { p_hidden: boolean; p_kind: string; p_reason: string; p_review_id: string }
         Returns: undefined
+      }
+      admin_update_platform_settings: {
+        Args: {
+          p_commission_percent: number
+          p_gateway_fee_percent: number
+          p_max_withdrawal_xaf: number
+          p_min_withdrawal_xaf: number
+          p_payout_balance_warning_xaf: number
+          p_reason: string
+        }
+        Returns: Database["public"]["Tables"]["platform_settings"]["Row"]
+        SetofOptions: {
+          from: "*"
+          to: "platform_settings"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      record_staff_security_event: {
+        Args: { p_detail?: Json; p_event: string }
+        Returns: Database["public"]["Tables"]["staff_security_events"]["Row"]
+        SetofOptions: {
+          from: "*"
+          to: "staff_security_events"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       apply_as_repairer: {
         Args: {
