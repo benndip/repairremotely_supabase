@@ -975,6 +975,8 @@ export type Database = {
       repairer_reviews: {
         Row: {
           created_at: string
+          hidden_at: string | null
+          hidden_reason: string | null
           id: string
           repairer_id: string
           reviewer_id: string
@@ -983,6 +985,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          hidden_at?: string | null
+          hidden_reason?: string | null
           id?: string
           repairer_id: string
           reviewer_id: string
@@ -990,6 +994,8 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          hidden_at?: string | null
+          hidden_reason?: string | null
           id?: string
           repairer_id?: string
           reviewer_id?: string
@@ -1087,6 +1093,8 @@ export type Database = {
       reviews: {
         Row: {
           created_at: string
+          hidden_at: string | null
+          hidden_reason: string | null
           id: string
           notes: string | null
           number_of_stars: number
@@ -1097,6 +1105,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          hidden_at?: string | null
+          hidden_reason?: string | null
           id?: string
           notes?: string | null
           number_of_stars: number
@@ -1106,6 +1116,8 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          hidden_at?: string | null
+          hidden_reason?: string | null
           id?: string
           notes?: string | null
           number_of_stars?: number
@@ -1415,6 +1427,51 @@ export type Database = {
           {
             foreignKeyName: "support_tickets_user_id_fkey"
             columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      site_announcements: {
+        Row: {
+          body: string
+          created_at: string
+          created_by: string | null
+          expires_at: string | null
+          id: string
+          published_at: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          published_at?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          published_at?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "site_announcements_created_by_fkey"
+            columns: ["created_by"]
             isOneToOne: false
             referencedRelation: "users"
             referencedColumns: ["id"]
@@ -2141,6 +2198,45 @@ export type Database = {
       admin_set_support_status: {
         Args: { p_reason: string; p_status: string; p_ticket_id: string }
         Returns: Database["public"]["Tables"]["support_tickets"]["Row"]
+      }
+      admin_clear_listing_model: {
+        Args: { p_listing_id: string; p_reason: string }
+        Returns: Database["public"]["Tables"]["laptops_for_sale"]["Row"]
+        SetofOptions: {
+          from: "*"
+          to: "laptops_for_sale"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_save_announcement: {
+        Args: {
+          p_body: string
+          p_expires_at?: string | null
+          p_id?: string | null
+          p_title: string
+        }
+        Returns: Database["public"]["Tables"]["site_announcements"]["Row"]
+        SetofOptions: {
+          from: "*"
+          to: "site_announcements"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_set_announcement_status: {
+        Args: { p_id: string; p_reason: string; p_status: string }
+        Returns: Database["public"]["Tables"]["site_announcements"]["Row"]
+        SetofOptions: {
+          from: "*"
+          to: "site_announcements"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_set_review_hidden: {
+        Args: { p_hidden: boolean; p_kind: string; p_reason: string; p_review_id: string }
+        Returns: undefined
       }
       apply_as_repairer: {
         Args: {
