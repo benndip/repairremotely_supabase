@@ -1599,6 +1599,8 @@ export type Database = {
           last_name: string | null
           phone_number: string | null
           role: Database["public"]["Enums"]["user_role"]
+          suspended_at: string | null
+          suspension_reason: string | null
           updated_at: string
         }
         ComputedFields: never
@@ -1612,6 +1614,8 @@ export type Database = {
           last_name?: string | null
           phone_number?: string | null
           role?: Database["public"]["Enums"]["user_role"]
+          suspended_at?: string | null
+          suspension_reason?: string | null
           updated_at?: string
         }
         Update: {
@@ -1624,6 +1628,8 @@ export type Database = {
           last_name?: string | null
           phone_number?: string | null
           role?: Database["public"]["Enums"]["user_role"]
+          suspended_at?: string | null
+          suspension_reason?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -1898,6 +1904,123 @@ export type Database = {
       _begin_wallet_mutation: {
         Args: Record<PropertyKey, never>
         Returns: undefined
+      }
+      admin_review_kyc: {
+        Args: { p_decision: string; p_reason: string; p_user_id: string }
+        Returns: {
+          back_id_image: string | null
+          created_at: string
+          front_facing_image: string | null
+          front_id_image: string | null
+          id: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["kyc_status"]
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "kyc"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_set_sale_availability: {
+        Args: { p_available: boolean; p_listing_id: string; p_reason: string }
+        Returns: {
+          brand: string | null
+          condition: Database["public"]["Enums"]["laptop_condition"]
+          condition_grade: string
+          created_at: string
+          currency: string
+          description: string | null
+          graphics_card: string | null
+          id: string
+          image_four: string | null
+          image_one: string | null
+          image_three: string | null
+          image_two: string | null
+          is_available: boolean
+          like_count: number
+          lowest_amount: number | null
+          model: string | null
+          model_3d_url: string | null
+          name: string | null
+          negotiable: boolean
+          operating_system: string | null
+          price: number
+          processor: string | null
+          processor_speed: string | null
+          quarter: string | null
+          ram: string | null
+          share_count: number
+          shipping_available: boolean
+          shipping_cost: number | null
+          shop_id: string | null
+          storage: string | null
+          storage_type: Database["public"]["Enums"]["storage_drive_type"] | null
+          town: string | null
+          updated_at: string
+          user_id: string
+          view_count: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "laptops_for_sale"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_set_user_role: {
+        Args: {
+          p_reason: string
+          p_role: Database["public"]["Enums"]["user_role"]
+          p_user_id: string
+        }
+        Returns: {
+          address: string | null
+          avatar_url: string | null
+          created_at: string
+          email: string | null
+          first_name: string | null
+          id: string
+          last_name: string | null
+          phone_number: string | null
+          role: Database["public"]["Enums"]["user_role"]
+          suspended_at: string | null
+          suspension_reason: string | null
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "users"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_set_user_suspension: {
+        Args: { p_reason: string; p_suspended: boolean; p_user_id: string }
+        Returns: {
+          address: string | null
+          avatar_url: string | null
+          created_at: string
+          email: string | null
+          first_name: string | null
+          id: string
+          last_name: string | null
+          phone_number: string | null
+          role: Database["public"]["Enums"]["user_role"]
+          suspended_at: string | null
+          suspension_reason: string | null
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "users"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       apply_as_repairer: {
         Args: {
