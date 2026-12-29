@@ -661,6 +661,7 @@ export type Database = {
           owner_address: string
           owner_face_path: string
           owner_full_name: string
+          owner_id_back_path: string | null
           owner_id_clear_path: string
           owner_id_number: string
           owner_id_path: string
@@ -672,6 +673,7 @@ export type Database = {
           trustee_address: string
           trustee_face_path: string
           trustee_full_name: string
+          trustee_id_back_path: string | null
           trustee_id_clear_path: string
           trustee_id_number: string
           trustee_id_path: string
@@ -688,6 +690,7 @@ export type Database = {
           owner_address: string
           owner_face_path: string
           owner_full_name: string
+          owner_id_back_path?: string | null
           owner_id_clear_path: string
           owner_id_number: string
           owner_id_path: string
@@ -699,6 +702,7 @@ export type Database = {
           trustee_address: string
           trustee_face_path: string
           trustee_full_name: string
+          trustee_id_back_path?: string | null
           trustee_id_clear_path: string
           trustee_id_number: string
           trustee_id_path: string
@@ -714,6 +718,7 @@ export type Database = {
           owner_address?: string
           owner_face_path?: string
           owner_full_name?: string
+          owner_id_back_path?: string | null
           owner_id_clear_path?: string
           owner_id_number?: string
           owner_id_path?: string
@@ -725,6 +730,7 @@ export type Database = {
           trustee_address?: string
           trustee_face_path?: string
           trustee_full_name?: string
+          trustee_id_back_path?: string | null
           trustee_id_clear_path?: string
           trustee_id_number?: string
           trustee_id_path?: string
@@ -1020,9 +1026,11 @@ export type Database = {
       }
       repairs: {
         Row: {
+          agency_notified_at: string | null
           city: string | null
           country: string | null
           created_at: string
+          customer_outcome_notified_at: string | null
           description: string | null
           device: string | null
           email: string | null
@@ -1041,9 +1049,11 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          agency_notified_at?: string | null
           city?: string | null
           country?: string | null
           created_at?: string
+          customer_outcome_notified_at?: string | null
           description?: string | null
           device?: string | null
           email?: string | null
@@ -1061,9 +1071,11 @@ export type Database = {
           voice_url?: string | null
         }
         Update: {
+          agency_notified_at?: string | null
           city?: string | null
           country?: string | null
           created_at?: string
+          customer_outcome_notified_at?: string | null
           description?: string | null
           device?: string | null
           email?: string | null
@@ -2872,6 +2884,7 @@ export type Database = {
         | "assigned"
         | "in_progress"
         | "completed"
+        | "beyond_repair"
         | "cancelled"
       repairer_application_status: "pending" | "approved" | "rejected"
       storage_drive_type: "HDD" | "SSD" | "NVMe"
@@ -3054,6 +3067,7 @@ export const Constants = {
         "assigned",
         "in_progress",
         "completed",
+        "beyond_repair",
         "cancelled",
       ],
       repairer_application_status: ["pending", "approved", "rejected"],
