@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
 
   try {
     const bucket = req.headers.get('x-bucket') || ''
-    const filename = req.headers.get('x-filename') || 'upload.bin'
+    const filename = (req.headers.get('x-filename') || 'upload.bin').replace(/[^\x20-\x7E]+/g, '-')
     const folder = (req.headers.get('x-folder') || 'uploads').replace(/^\/+|\/+$/g, '')
     const contentType = req.headers.get('content-type') || 'application/octet-stream'
 
